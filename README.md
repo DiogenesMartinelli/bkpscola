@@ -76,12 +76,9 @@ usuario@municipio2.com;MaisUmaSenha;NOME-DA-PASTA-2
 
 - Automática a cada **10 minutos** (agendador do GitHub; pode atrasar em picos)
 - Pastas recém-criadas no Drive aparecem como "Aguardando 1º backup"
-- **Atualização instantânea (opcional)**: o `backup_scola.bat` do cliente pode
-  avisar o painel logo após enviar o backup. Para ativar: crie um token em
-  github.com → Settings → Developer settings → **Fine-grained tokens**, com
-  acesso somente a este repositório e permissão **Actions: Read and write**;
-  salve o token (linha única) num arquivo `gatilho_painel.txt` ao lado do
-  `backup_scola.bat` em cada cliente. Sem esse arquivo, nada muda.
+- **Sem token nos clientes** (decisão de 15/10/2026): o `backup_scola.bat` ainda aceita um
+  `gatilho_painel.txt` para avisar o painel na hora, mas ele **não deve existir** nos clientes —
+  um token da conta GitHub em vários computadores de terceiros não compensa ganhar ~8 minutos.
 
 ## Segurança — IMPORTANTE
 
