@@ -259,9 +259,9 @@ function iniciar(dados) {
     if (!clientes[cli]) clientes[cli] = [];
     const dt = new Date(a.m);
     // período: usa o _pN do nome se existir; senão classifica pelo horário do envio
-    const mp = a.p.match(/_p([123])\.(rar|zip)$/i);
+    const mp = a.p.match(/_p([123])\.(rar|zip)(\.pbk)?$/i);
     const per = mp ? mp[1] : (dt.getHours() < 12 ? '1' : dt.getHours() < 18 ? '2' : '3');
-    clientes[cli].push({ nome: partes[partes.length-1], size: a.s, mod: dt, per, url: a.u || '' });
+    clientes[cli].push({ nome: partes[partes.length-1], size: a.s, mod: dt, per });
   }
   // pastas criadas no Drive que ainda nao receberam nenhum arquivo
   for (const p of (dados.pastas || [])) if (!clientes[p]) clientes[p] = [];
@@ -355,7 +355,7 @@ function render() {
         <table class="arqs">
           <tr><th>Arquivo</th><th style="text-align:right">Tamanho</th><th style="text-align:right">Enviado em</th></tr>
           ${c.arqs.sort((a,b) => b.mod - a.mod).map(a => `
-            <tr><td>${a.url ? '<a class="arq-link" href="' + a.url + '" target="_blank" rel="noopener" title="Abrir/baixar este backup no Google Drive">' + a.nome + '</a>' : a.nome}</td><td class="num">${fmtMB(a.size)}</td>
+            <tr><td>${a.nome}</td><td class="num">${fmtMB(a.size)}</td>
             <td class="num">${a.mod.toLocaleDateString('pt-BR')} ${a.mod.toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'})}</td></tr>`).join('')}
         </table>
       </details>` : ''}

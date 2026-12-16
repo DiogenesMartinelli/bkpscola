@@ -67,8 +67,9 @@ usuario@municipio2.com;MaisUmaSenha;NOME-DA-PASTA-2
 - Cada usuário de município vê **apenas** a pasta indicada
 - Só quem tem acesso de dono ao repositório consegue ver/editar o secret —
   ou seja, só o dono cria usuários e troca senhas
-- Ao clicar no nome de um arquivo no painel, ele abre/baixa pelo link de
-  compartilhamento do Google Drive (gerado automaticamente pelo workflow)
+- O painel **não gera link** dos arquivos (16/12/2026): `rclone link` deixava o backup aberto a quem
+  tivesse o endereço. Para baixar, entre no Google Drive com a conta dona da pasta
+- Os backups sobem **cifrados** (`.rar.pbk`) e só abrem com a chave privada (`ABRIR_BACKUP_SCOLA.ps1`)
 - Use senhas fortes: os blocos cifrados são públicos, então senha fraca
   pode ser quebrada por tentativa e erro
 

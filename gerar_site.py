@@ -2,7 +2,6 @@
 #
 # Entrada:
 #   lista.json  - saida de: rclone lsjson "gdrive:BackupSCOLA" -R --files-only
-#   links.json  - mapa { "Pasta/arquivo.rar": "https://drive.google.com/..." }
 #   env USUARIOS - uma linha por usuario:  email;senha;PASTA
 #                  PASTA = nome da pasta do municipio, ou "admin" para ver tudo
 #   env GERADO_EM - texto de data/hora exibido no painel
@@ -47,16 +46,11 @@ def main():
 
     lista = json.load(open('lista.json', encoding='utf-8'))
     try:
-        links = json.load(open('links.json', encoding='utf-8')) or {}
-    except Exception:
-        links = {}
-    try:
         pastas = [p['Path'] for p in json.load(open('pastas.json', encoding='utf-8'))]
     except Exception:
         pastas = []
 
-    arquivos = [{'p': f['Path'], 's': f['Size'], 'm': f['ModTime'],
-                 'u': links.get(f['Path'], '')} for f in lista]
+    arquivos = [{'p': f['Path'], 's': f['Size'], 'm': f['ModTime']} for f in lista]
     gerado_em = os.environ.get('GERADO_EM', '')
 
     os.makedirs('site/dados', exist_ok=True)

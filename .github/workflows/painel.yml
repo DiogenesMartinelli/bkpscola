@@ -49,15 +49,8 @@ jobs:
           export RCLONE_CONFIG=$PWD/rclone.conf
           rclone lsjson "gdrive:BackupSCOLA" -R --files-only > lista.json
           rclone lsjson "gdrive:BackupSCOLA" --dirs-only > pastas.json
-          # link de compartilhamento de cada arquivo (clique no painel abre/baixa)
-          : > links.txt
-          jq -r '.[].Path' lista.json | while IFS= read -r p; do
-            url=$(rclone link "gdrive:BackupSCOLA/$p" 2>/dev/null || true)
-            printf '%s\t%s\n' "$p" "$url" >> links.txt
-          done
-          jq -R -s 'split("\n") | map(select(length > 0) | split("\t") | {(.[0]): (.[1] // "")}) | add // {}' links.txt > links.json
           GERADO_EM=$(date '+%d/%m/%Y %H:%M') python3 gerar_site.py
-          rm -f rclone.conf lista.json pastas.json links.json links.txt
+          rm -f rclone.conf lista.json pastas.json
 
       - uses: actions/upload-pages-artifact@v3
         with:
